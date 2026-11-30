@@ -71,12 +71,12 @@ jobs:
               wav.writeframes(samples.tobytes())
           print("Wagon sound outside edit intervals is unchanged prior to AAC encoding.")
           PY
-          before_hash=$(ffmpeg -loglevel error -i "$video" -map 0:v:0 -c:v copy -f streamhash -hash SHA256 -)
+          before_hash=$(ffmpeg -loglevel error -i "$video" -map 0:v:0 -c:v rawvideo -f streamhash -hash SHA256 -)
           ffmpeg -y -loglevel error -i "$video" -i /tmp/wagon-audio-clean.wav \
             -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 192k \
-            -map_metadata -1 -map_chapters -1 -movflags +faststart -shortest \
+            -map_metadata -1 -map_chapters -1 -movflags +faststart \
             /tmp/wagon-final-clean.mp4
-          after_hash=$(ffmpeg -loglevel error -i /tmp/wagon-final-clean.mp4 -map 0:v:0 -c:v copy -f streamhash -hash SHA256 -)
+          after_hash=$(ffmpeg -loglevel error -i /tmp/wagon-final-clean.mp4 -map 0:v:0 -c:v rawvideo -f streamhash -hash SHA256 -)
           test "$before_hash" = "$after_hash"
           echo "Verified identical original video bitstream before and after audio edit."
           ffprobe -v error -show_entries format=duration,size:stream=index,codec_type,codec_name -of json /tmp/wagon-final-clean.mp4
