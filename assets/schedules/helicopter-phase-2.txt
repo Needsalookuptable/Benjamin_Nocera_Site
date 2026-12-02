@@ -1,20 +1,116 @@
 Obstacle avoidance and SLAM
 Obstacle avoidance and SLAM
-2026-11-12 to 2026-11-27 · 2 tasks · bars use inclusive finish dates
+2026-11-12 to 2027-01-18 · 25 tasks · bars use inclusive finish dates
 Nov 2026
+Dec 2026
+Jan 2027
 Nov 9
-Nov 16
 Nov 23
-Nov 30
+Dec 7
+Dec 21
+Jan 4
+Jan 18
 TASK / BUILD ACTIVITY
 DONE
 Purchase components
 100%
 Shipped goods
+100%
+Connector delivery - shipment 1
+0%
+Connector delivery - shipment 2
+0%
+L2 Ethernet and IMU bring-up
+100%
+Electrical assembly and wiring
+0%
+Electrical smoke test
+0%
+Wire mounting and strain relief
+0%
+Design Jetson mount
+0%
+Design fixed LiDAR mount
+0%
+Fabricate and fit payload mounts
+0%
+Mounted power and sensor integration check
+0%
+Static bench point map
+0%
+Ground-station application baseline
+0%
+Ground station to Jetson networking
+0%
+Pixhawk to Jetson networking
+0%
+Live point map and simple viewer
+0%
+Coordinate frames, timing and replay
+0%
+LiDAR-inertial SLAM baseline
+0%
+Obstacle map and graph planner
+0%
+Navigation integration and simulation/replay
+0%
+Takeover and loss-response bench check
+0%
+Controlled obstacle avoidance test
+0%
+Phase 2 goal-behind-obstacle mission
+0%
+Results review and retest allowance
 0%
 Task | System | Start | Finish | Progress | Notes | 
 Purchase components
 Purchase the selected Phase 2 components. | Financial | 2026-11-12 | 2026-11-13 | 100% |  | 
 Shipped goods
-Track shipment and receipt of the Phase 2 components. | Financial | 2026-11-20 | 2026-11-27 | 0% |  | 
+Track shipment and receipt of the Phase 2 components. | Financial | 2026-11-20 | 2026-11-27 | 100% | Original Phase 2 goods reported received by 2026-11-27. Additional connector deliveries are tracked separately below; receipt does not establish integration readiness. | 
+Connector delivery - shipment 1
+Receive and check the first remaining connector shipment. | Financial | 2026-12-02 | 2026-12-02 | 0% | Owner reports expected arrival Wednesday December 2; not yet received. Exact items per parcel not specified. | 
+Connector delivery - shipment 2
+Receive and check the second remaining connector shipment. | Financial | 2026-12-03 | 2026-12-03 | 0% | Owner reports expected arrival Thursday December 3; not yet received. Electrical assembly waits for both shipments. | 
+L2 Ethernet and IMU bring-up
+Confirm decoded L2 point clouds and IMU messages reach the Jetson over Ethernet. | Testing | 2026-11-30 | 2026-11-30 | 100% | Owner supplied cloud output (4828 points) and IMU output. Basic data-path check only; no mapping accuracy or flight validation. Procedure: Checks/L2/L2_Jetson_Ethernet_Check.md. | 
+Electrical assembly and wiring
+Assemble the fused power and data wiring; verify connector pinouts, polarity, continuity and regulator outputs before attaching loads. | Hardware | 2026-12-04 | 2026-12-07 | 0% | Proposed dates/duration for owner review; calendar days, no holiday blackout assumed. Dependencies do not automatically move dates in this editor. | 
+Electrical smoke test
+Perform staged, current-limited bench power-up; check rail voltages, current, heating and sensor/computer startup with propulsion disabled. | Testing | 2026-12-08 | 2026-12-08 | 0% | Electrical acceptance gate before final cable mounting. Confirm Jetson regulator load capability; receipt alone is not qualification. Proposed dates/duration for owner review; calendar days, no holiday blackout assumed. Dependencies do not automatically move dates in this editor. | 
+Wire mounting and strain relief
+Secure wiring, fuses and regulators, add strain relief and labels, and check propeller/arm clearances. | Hardware | 2026-12-09 | 2026-12-10 | 0% | Complete electrical routing before the two mount designs; allow final cable adjustment after mount fabrication. Proposed dates/duration for owner review; calendar days, no holiday blackout assumed. Dependencies do not automatically move dates in this editor. | 
+Design Jetson mount
+Design the Jetson/SSD mount using measured fit, CG, cooling clearance, connector access and cable bend radii. | Hardware | 2026-12-11 | 2026-12-17 | 0% | Parallel with L2 mount design. Proposed dates/duration for owner review; calendar days, no holiday blackout assumed. Dependencies do not automatically move dates in this editor. | 
+Design fixed LiDAR mount
+Design the rigid Phase 2 L2 mount; check manufacturer fasteners, sensor FOV, aircraft clearance and calibration reference. | Hardware | 2026-12-11 | 2026-12-17 | 0% | Fixed L2 for Phase 2; common camera/L2 gimbal belongs to Phase 3. Proposed dates/duration for owner review; calendar days, no holiday blackout assumed. Dependencies do not automatically move dates in this editor. | 
+Fabricate and fit payload mounts
+Print/fabricate and install both mounts, check balance and fastener retention, then finalize cable routing. | Hardware | 2026-12-18 | 2026-12-21 | 0% | Added integration milestone; includes iteration allowance but not a demonstrated payload rating. Proposed dates/duration for owner review; calendar days, no holiday blackout assumed. Dependencies do not automatically move dates in this editor. | 
+Mounted power and sensor integration check
+Run mounted Jetson, L2 and communications together; check supply transients, temperature, vibration, connector retention and logging. | Testing | 2026-12-22 | 2026-12-23 | 0% | Repeat calibration if a sensor mount moves. Propulsion-related checks require a controlled procedure. Proposed dates/duration for owner review; calendar days, no holiday blackout assumed. Dependencies do not automatically move dates in this editor. | 
+Static bench point map
+Capture and display a basic point cloud from a stationary L2; verify axes, scale, plausible geometry and saved sample data. | Software | 2026-12-01 | 2026-12-07 | 0% | A stationary accumulation is the first milestone, not SLAM. One calendar week. Proposed dates/duration for owner review; calendar days, no holiday blackout assumed. Dependencies do not automatically move dates in this editor. | 
+Ground-station application baseline
+Build basic state/telemetry display, command acknowledgements and stale-data indication using mock/replayed inputs first. | Software | 2026-12-01 | 2026-12-07 | 0% | Can develop concurrently with transport links. Show requested versus observed state; do not silently resume commands on reconnect. Proposed dates/duration for owner review; calendar days, no holiday blackout assumed. Dependencies do not automatically move dates in this editor. | 
+Ground station to Jetson networking
+Establish Wi-Fi command/status transport, connection health, message timestamps, acknowledgements and bounded preview traffic. | Software | 2026-12-01 | 2026-12-07 | 0% | One calendar week; independent RC remains available. Laptop emergency commands cannot work through a lost Wi-Fi link. Proposed dates/duration for owner review; calendar days, no holiday blackout assumed. Dependencies do not automatically move dates in this editor. | 
+Pixhawk to Jetson networking
+Verify the serial interface and MAVLink heartbeat, telemetry and a request/response transaction before any motion commands. | Software | 2026-12-01 | 2026-12-07 | 0% | Bench work may use existing suitable leads; final airborne harness depends on electrical assembly. Confirm exact FC/firmware/pinout. Proposed dates/duration for owner review; calendar days, no holiday blackout assumed. Dependencies do not automatically move dates in this editor. | 
+Live point map and simple viewer
+Stream/display a bounded live point map; add a minimal ground viewer if useful and show frame age and dropped updates. | Software | 2026-12-08 | 2026-12-14 | 0% | GUI is optional; onboard processing must not depend on the viewer. Start with downsampled previews. Proposed dates/duration for owner review; calendar days, no holiday blackout assumed. Dependencies do not automatically move dates in this editor. | 
+Coordinate frames, timing and replay
+Define sensor/body/world frames, units, clock alignment, sensor ages and reproducible capture/replay; document the Pixhawk external-navigation/setpoint interface. | Software | 2026-12-08 | 2026-12-14 | 0% | Added prerequisite: LiDAR localization is not automatically a usable Pixhawk position estimate. Bench calibration is provisional until final mount is fitted. Proposed dates/duration for owner review; calendar days, no holiday blackout assumed. Dependencies do not automatically move dates in this editor. | 
+LiDAR-inertial SLAM baseline
+Implement/evaluate L2-inertial localization and mapping, measure drift/latency and detect lost or stale localization. | Software | 2026-12-15 | 2026-12-21 | 0% | One calendar week after initial software integration; algorithm selection remains open. SLAM estimates pose/map; A-star is a separate path-planning stage. Proposed dates/duration for owner review; calendar days, no holiday blackout assumed. Dependencies do not automatically move dates in this editor. | 
+Obstacle map and graph planner
+Build occupancy/free/unknown-space representation, inflate obstacles for vehicle/uncertainty, and evaluate biased or weighted A-star as a candidate planner. | Software | 2026-12-22 | 2026-12-28 | 0% | Planner choice not finalized. Include stopping clearance, local replanning and Phase 2 yaw-to-heading/forward-motion constraints; retain Pixhawk roll stabilization. Proposed dates/duration for owner review; calendar days, no holiday blackout assumed. Dependencies do not automatically move dates in this editor. | 
+Navigation integration and simulation/replay
+Connect planned paths to bounded setpoints and validate frames, tracking, goal tolerance and replanning in simulation/replay before physical avoidance. | Software | 2026-12-29 | 2027-01-04 | 0% | Added integration milestone. No automatic arming or autonomous restart after communication/localization loss. Proposed dates/duration for owner review; calendar days, no holiday blackout assumed. Dependencies do not automatically move dates in this editor. | 
+Takeover and loss-response bench check
+Verify RC takeover, ground-command acknowledgements, Wi-Fi/companion loss, stale localization and stop/hold behavior without relying on the ground link. | Testing | 2026-12-29 | 2027-01-04 | 0% | Run alongside simulation; close failures before physical obstacle tests. Agree quantitative clearance, speed and latency limits. Proposed dates/duration for owner review; calendar days, no holiday blackout assumed. Dependencies do not automatically move dates in this editor. | 
+Controlled obstacle avoidance test
+Test detection, stopping and replanning around controlled obstacles at bounded speeds; measure clearance and goal-tracking behavior. | Testing | 2027-01-05 | 2027-01-11 | 0% | Expand gradually from stationary/ground checks; passing conditions and pilot takeover must be agreed before flight. Proposed dates/duration for owner review; calendar days, no holiday blackout assumed. Dependencies do not automatically move dates in this editor. | 
+Phase 2 goal-behind-obstacle mission
+Demonstrate a goal with an obstacle blocking the direct path: map/localize, find a clear route, avoid the obstacle and reach the goal; extract logs. | Testing | 2027-01-12 | 2027-01-14 | 0% | Ultimate Phase 2 demonstration requested by owner. Define goal tolerance, minimum clearance, time limits and safe end state before execution. Proposed dates/duration for owner review; calendar days, no holiday blackout assumed. Dependencies do not automatically move dates in this editor. | 
+Results review and retest allowance
+Review recorded results against acceptance criteria and repeat failed cases before marking Phase 2 complete. | Testing | 2027-01-15 | 2027-01-18 | 0% | Added contingency; weather, holidays and actual development effort may move this forecast. Proposed dates/duration for owner review; calendar days, no holiday blackout assumed. Dependencies do not automatically move dates in this editor. | 
 Static snapshot of the saved schedule. Link this self-contained HTML file from the portfolio.

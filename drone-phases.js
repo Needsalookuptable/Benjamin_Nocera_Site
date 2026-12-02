@@ -53,9 +53,9 @@ window.DRONE_PHASES = [
   },
   {
     "id": "2",
-    "label": "Phase 2 · Drone platform",
-    "title": "Drone: increased payload capacity",
-    "summary": "The switch from the helicopter to a larger drone kit provides greater payload capacity and a bigger mounting platform for the next stage.",
+    "label": "Phase 2 · LiDAR / SLAM",
+    "title": "Drone: platform and LiDAR bring-up",
+    "summary": "The larger drone platform supports new payload hardware. The first L2 4D LiDAR point cloud has reached the Jetson Orin Nano; SLAM and obstacle avoidance remain in development.",
     "sections": [
       {
         "title": "Switching from helicopter to drone",
@@ -70,6 +70,22 @@ window.DRONE_PHASES = [
             "alt": "Photo of the larger drone kit built for Phase 2",
             "caption": "Larger drone platform for greater payload and mounting space.",
             "description": "Phase 2 uses a larger drone kit because the next experiments require more payload capacity and more physical space for mounting hardware. This photograph documents the newly built platform, separate from the helicopter used in Phase 1."
+          }
+        ]
+      },
+      {
+        "title": "First L2 LiDAR point cloud on Jetson Orin Nano",
+        "text": "Received the first point-cloud reading from the L2 4D LiDAR scanner on the Jetson Orin Nano, confirming the initial sensor data path. SLAM and obstacle avoidance are still upcoming work.",
+        "media": [
+          {
+            "id": "l2-jetson-first-point-cloud",
+            "type": "image",
+            "src": "assets/updates/drone/l2-jetson-first-pointcloud.webp",
+            "date": "",
+            "title": "First L2 4D LiDAR point cloud",
+            "alt": "A 3D visualization of white LiDAR points over a dark grid, showing the first L2 4D LiDAR reading received by the Jetson Orin Nano.",
+            "caption": "Initial L2 4D LiDAR point cloud received by the Jetson Orin Nano.",
+            "description": "First visualization of the LiDAR data reaching the Jetson Orin Nano. This is sensor bring-up, not a finished SLAM map."
           }
         ]
       }
